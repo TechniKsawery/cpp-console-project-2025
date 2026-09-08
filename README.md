@@ -1,3 +1,60 @@
+# Projekt-Cpp-2025 — Console application in C/C++
+
+Project in **C/C++** organized into modules and built with **CMake** / **Makefile**.
+
+## Project features
+- Console application with logic separated into `funkcje.*` files
+- Entry point in `main.cpp`
+- Build configuration via `CMakeLists.txt`
+- Can be built in CMake/Make-based environments
+
+## Stack
+- C++
+- C
+- CMake
+- Makefile
+
+## Structure
+```text
+Projekt-Cpp-2025/
+├── main.cpp
+├── funkcje.cpp
+├── funkcje.h
+├── CMakeLists.txt
+└── (optional) Makefile
+```
+
+## Requirements
+- C/C++ compiler (e.g. `g++`)
+- CMake 3.10+
+- (optional) Make
+
+## Build and run (CMake)
+```bash
+mkdir build
+cd build
+cmake ..
+cmake --build .
+./ProjektCpp2025
+```
+
+## Build and run (g++)
+```bash
+g++ -std=c++17 -O2 ../main.cpp ../funkcje.cpp -o app
+./app
+```
+
+## Possible next steps / roadmap
+- [ ] unit tests (e.g. GoogleTest)
+- [ ] input validation
+- [ ] CI (GitHub Actions)
+- [ ] extended documentation for functions and usage examples
+
+## Author
+Ksawery Bloch
+
+---
+
 # Projekt-Cpp-2025 — Aplikacja konsolowa w C/C++
 
 Projekt w **C/C++** z organizacją kodu na moduły i konfiguracją budowania przez **CMake** / **Makefile**.
