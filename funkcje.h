@@ -1,8 +1,10 @@
 #ifndef FUNKCJE_H
 #define FUNKCJE_H
 
-#include <vector>
+#include <istream>
+#include <optional>
 #include <string>
+#include <vector>
 
 #define MAKS_ZADANIA 100
 
@@ -15,6 +17,12 @@ namespace DomowyMenadzer {
         Tekst opis;
         int priorytet;
     };
+
+    // Czyta jeden wiersz i zwraca liczbę; brak wartości oznacza, że wiersz nie był liczbą.
+    std::optional<int> wczytajLiczbe(std::istream& wejscie);
+
+    // Pyta do skutku o priorytet od 1 do 10; brak wartości oznacza koniec danych wejściowych.
+    std::optional<int> wczytajPriorytet(const char* pytanie);
 
     void dodajZadanie(std::vector<Zadanie>& lista);
     void wypiszZadania(const std::vector<Zadanie>& lista);

@@ -1,9 +1,8 @@
-#include <iostream>
-#include <vector>
-#include <string>
-#include <algorithm>
 #include "funkcje.h"
+#include <iostream>
 #include <locale.h>
+#include <string>
+#include <vector>
 
 int main(int argc, char* argv[]) {
     setlocale(LC_ALL, "Polish");
@@ -17,7 +16,7 @@ int main(int argc, char* argv[]) {
         wczytajZPliku(argv[1], lista);
     }
 
-    int wybor;
+    int wybor = 0;
     do {
         cout << "\n== Menadżer Zadań Domowych ==\n";
         cout << "1. Dodaj zadanie\n";
@@ -28,8 +27,10 @@ int main(int argc, char* argv[]) {
         cout << "6. Zapisz zadania do pliku\n";
         cout << "7. Wyjście\n";
         cout << "Wybierz opcję: ";
-        cin >> wybor;
-        cin.ignore();
+        wybor = wczytajLiczbe(cin).value_or(0);
+        if (!cin) {
+            break; // koniec danych wejściowych (np. Ctrl+D)
+        }
 
         switch (wybor) {
             case 1:
