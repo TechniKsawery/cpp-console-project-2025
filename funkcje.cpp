@@ -40,7 +40,7 @@ namespace DomowyMenadzer {
             return;
         }
 
-        for (Indeks i = 0; i < lista.size(); i++) {
+        for (std::size_t i = 0; i < lista.size(); i++) {
             cout << i + 1 << ". " << lista[i].opis << " (priorytet: " << lista[i].priorytet << ")\n";
         }
     }
@@ -57,7 +57,7 @@ namespace DomowyMenadzer {
         cin >> nr;
         cin.ignore();
 
-        if (nr > 0 && nr <= lista.size()) {
+        if (nr > 0 && static_cast<std::size_t>(nr) <= lista.size()) {
             lista.erase(lista.begin() + nr - 1);
             cout << "Usunięto zadanie.\n";
         } else {
@@ -112,7 +112,7 @@ namespace DomowyMenadzer {
         Indeks nr;
         cin >> nr;
         cin.ignore();
-        if (nr > 0 && nr <= lista.size()) {
+        if (nr > 0 && static_cast<std::size_t>(nr) <= lista.size()) {
             cout << "Nowy opis zadania: ";
             getline(cin, lista[nr - 1].opis);
             cout << "Nowy priorytet (1-10): ";

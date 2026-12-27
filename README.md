@@ -1,5 +1,7 @@
 # Projekt-Cpp-2025 — Console application in C/C++
 
+[![CI](https://github.com/TechniKsawery/cpp-console-project-2025/actions/workflows/ci.yml/badge.svg)](https://github.com/TechniKsawery/cpp-console-project-2025/actions/workflows/ci.yml)
+
 Project in **C/C++** organized into modules and built with **CMake** / **Makefile**.
 
 ## Project features

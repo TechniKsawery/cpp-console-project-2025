@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with g++ (treat warnings as errors)
+        run: g++ -std=c++17 -O2 -Wall -Wextra -Werror main.cpp funkcje.cpp -o menedzer_zadan
+
+      - name: Smoke test (list then quit)
+        run: printf '2\n7\n' | ./menedzer_zadan
+
+      - name: Build with CMake
+        run: |
+          cmake -S . -B build
+          cmake --build build
