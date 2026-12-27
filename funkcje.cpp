@@ -1,20 +1,38 @@
 #include "funkcje.h"
-#include <iostream>
-#include <fstream>
 #include <algorithm>
+#include <fstream>
+#include <iostream>
+#include <sstream>
 
 using namespace std;
 
 namespace DomowyMenadzer {
 
-    void menu() {
-        cout << "\n== Menadżer Zadań Domowych ==\n";
-        cout << "1. Dodaj zadanie\n";
-        cout << "2. Wyświetl zadania\n";
-        cout << "3. Usuń zadanie\n";
-        cout << "4. Sortuj zadania wg priorytetu\n";
-        cout << "5. Wyjście\n";
-        cout << "Wybierz opcję: ";
+    optional<int> wczytajLiczbe(istream& wejscie) {
+        string wiersz;
+        if (!getline(wejscie, wiersz)) {
+            return nullopt;
+        }
+        istringstream tekst(wiersz);
+        int liczba;
+        if (!(tekst >> liczba) || !(tekst >> ws).eof()) {
+            return nullopt;
+        }
+        return liczba;
+    }
+
+    optional<int> wczytajPriorytet(const char* pytanie) {
+        cout << pytanie;
+        while (cin) {
+            const optional<int> priorytet = wczytajLiczbe(cin);
+            if (priorytet && *priorytet >= 1 && *priorytet <= 10) {
+                return priorytet;
+            }
+            if (cin) {
+                cout << "Podaj liczbę od 1 do 10: ";
+            }
+        }
+        return nullopt;
     }
 
     void dodajZadanie(vector<Zadanie>& lista) {
@@ -26,9 +44,11 @@ namespace DomowyMenadzer {
         Zadanie z;
         cout << "Podaj opis zadania: ";
         getline(cin, z.opis);
-        cout << "Podaj priorytet (1-10): ";
-        cin >> z.priorytet;
-        cin.ignore();
+        const optional<int> priorytet = wczytajPriorytet("Podaj priorytet (1-10): ");
+        if (!priorytet) {
+            return;
+        }
+        z.priorytet = *priorytet;
 
         lista.push_back(z);
         cout << "Dodano zadanie!\n";
@@ -53,9 +73,10 @@ namespace DomowyMenadzer {
 
         wypiszZadania(lista);
         cout << "Podaj numer zadania do usunięcia: ";
-        Indeks nr;
-        cin >> nr;
-        cin.ignore();
+        const Indeks nr = wczytajLiczbe(cin).value_or(0);
+        if (!cin) {
+            return;
+        }
 
         if (nr > 0 && static_cast<std::size_t>(nr) <= lista.size()) {
             lista.erase(lista.begin() + nr - 1);
@@ -66,7 +87,7 @@ namespace DomowyMenadzer {
     }
 
     void sortujZadania(vector<Zadanie>& lista) {
-        sort(lista.begin(), lista.end(), [](Zadanie a, Zadanie b) {
+        stable_sort(lista.begin(), lista.end(), [](const Zadanie& a, const Zadanie& b) {
             return a.priorytet > b.priorytet;
         });
         cout << "Posortowano zadania.\n";
@@ -81,8 +102,12 @@ namespace DomowyMenadzer {
 
         Zadanie z;
         while (getline(plik, z.opis)) {
-            plik >> z.priorytet;
-            plik.ignore();
+            const optional<int> priorytet = wczytajLiczbe(plik);
+            if (!priorytet) {
+                cout << "Pominięto zadanie bez priorytetu: " << z.opis << endl;
+                continue;
+            }
+            z.priorytet = *priorytet;
             lista.push_back(z);
         }
 
@@ -109,15 +134,20 @@ namespace DomowyMenadzer {
         }
         wypiszZadania(lista);
         cout << "Podaj numer zadania do edycji: ";
-        Indeks nr;
-        cin >> nr;
-        cin.ignore();
+        const Indeks nr = wczytajLiczbe(cin).value_or(0);
+        if (!cin) {
+            return;
+        }
         if (nr > 0 && static_cast<std::size_t>(nr) <= lista.size()) {
             cout << "Nowy opis zadania: ";
-            getline(cin, lista[nr - 1].opis);
-            cout << "Nowy priorytet (1-10): ";
-            cin >> lista[nr - 1].priorytet;
-            cin.ignore();
+            Zadanie nowe;
+            getline(cin, nowe.opis);
+            const optional<int> priorytet = wczytajPriorytet("Nowy priorytet (1-10): ");
+            if (!priorytet) {
+                return;
+            }
+            nowe.priorytet = *priorytet;
+            lista[nr - 1] = nowe;
             cout << "Zadanie zaktualizowane.\n";
         } else {
             cout << "Zły numer.\n";

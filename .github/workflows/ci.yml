@@ -21,7 +21,8 @@ jobs:
       - name: Smoke test (list then quit)
         run: printf '2\n7\n' | ./menedzer_zadan
 
-      - name: Build with CMake
+      - name: Build with CMake and run tests
         run: |
           cmake -S . -B build
           cmake --build build
+          ctest --test-dir build --output-on-failure

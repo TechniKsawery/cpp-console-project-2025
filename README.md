@@ -1,113 +1,85 @@
-# Projekt-Cpp-2025 — Console application in C/C++
+# Menadżer Zadań Domowych / Homework Task Manager (C++17)
 
 [![CI](https://github.com/TechniKsawery/cpp-console-project-2025/actions/workflows/ci.yml/badge.svg)](https://github.com/TechniKsawery/cpp-console-project-2025/actions/workflows/ci.yml)
 
-Project in **C/C++** organized into modules and built with **CMake** / **Makefile**.
+> 🔗 **Demo na żywo / Live demo:** https://techniksawery.github.io/cpp-console-project-2025/
+>
+> **PL:** W przeglądarce działa ten sam kod C++, skompilowany do WebAssembly.
+> **EN:** The same C++ code runs in your browser, compiled to WebAssembly.
 
-## Project features
-- Console application with logic separated into `funkcje.*` files
-- Entry point in `main.cpp`
-- Build configuration via `CMakeLists.txt`
-- Can be built in CMake/Make-based environments
+## 🇵🇱 Wersja polska
 
-## Stack
-- C++
-- C
-- CMake
-- Makefile
+Konsolowy program do zarządzania zadaniami domowymi. Projekt szkolny z 2025 roku, rozwijany dalej.
 
-## Structure
+### Funkcje
+- dodawanie, edycja, usuwanie i wyświetlanie zadań (do 100),
+- sortowanie według priorytetu od 1 do 10,
+- zapis do pliku tekstowego i wczytywanie go przy starcie,
+- odporność na złe dane: litery zamiast liczb i priorytet spoza zakresu.
+
+### Uruchomienie
+Potrzebny jest kompilator z obsługą C++17.
+
+```bash
+make run
+```
+
+Albo przez CMake, razem z testami:
+
+```bash
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/menedzer_zadan              # lub z plikiem: ./build/menedzer_zadan zadania.txt
+```
+
+### Struktura
 ```text
-Projekt-Cpp-2025/
-├── main.cpp
-├── funkcje.cpp
-├── funkcje.h
-├── CMakeLists.txt
-└── (optional) Makefile
+main.cpp          menu programu
+funkcje.cpp/.h    operacje na zadaniach, wczytywanie danych, pliki
+testy/testy.cpp   testy funkcji bez zewnętrznych bibliotek
+demo/             strona z terminalem i kompilacja do WebAssembly
 ```
 
-## Requirements
-- C/C++ compiler (e.g. `g++`)
-- CMake 3.10+
-- (optional) Make
+### Jak działa demo
+Program czeka na wejście z klawiatury, a strona nie może się zatrzymać. Dlatego po każdym wpisanym wierszu program startuje od nowa i dostaje całą dotychczasową historię. Dzięki temu kod C++ nie wymaga żadnych zmian pod przeglądarkę.
 
-## Build and run (CMake)
+## 🇬🇧 English version
+
+A console program for managing homework tasks. A 2025 school project that keeps growing.
+
+### Features
+- add, edit, delete and list tasks (up to 100),
+- sort by priority from 1 to 10,
+- save to a text file and load it at startup,
+- handles bad input: letters instead of numbers, priorities out of range.
+
+### Running
+You need a C++17 compiler.
+
 ```bash
-mkdir build
-cd build
-cmake ..
-cmake --build .
-./ProjektCpp2025
+make run
 ```
 
-## Build and run (g++)
+Or with CMake, including the tests:
+
 ```bash
-g++ -std=c++17 -O2 ../main.cpp ../funkcje.cpp -o app
-./app
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+./build/menedzer_zadan              # or with a file: ./build/menedzer_zadan zadania.txt
 ```
 
-## Possible next steps / roadmap
-- [ ] unit tests (e.g. GoogleTest)
-- [ ] input validation
-- [ ] CI (GitHub Actions)
-- [ ] extended documentation for functions and usage examples
-
-## Author
-Ksawery Bloch
-
----
-
-# Projekt-Cpp-2025 — Aplikacja konsolowa w C/C++
-
-Projekt w **C/C++** z organizacją kodu na moduły i konfiguracją budowania przez **CMake** / **Makefile**.
-
-## Funkcje projektu
-- Aplikacja konsolowa z logiką wydzieloną do plików `funkcje.*`
-- Punkt wejścia w `main.cpp`
-- Konfiguracja kompilacji przez `CMakeLists.txt`
-- Możliwość budowania w środowiskach opartych o CMake/Make
-
-## Stack
-- C++
-- C
-- CMake
-- Makefile
-
-## Struktura
+### Structure
 ```text
-Projekt-Cpp-2025/
-├── main.cpp
-├── funkcje.cpp
-├── funkcje.h
-├── CMakeLists.txt
-└── (opcjonalnie) Makefile
+main.cpp          program menu
+funkcje.cpp/.h    task operations, input handling, files
+testy/testy.cpp   function tests without external libraries
+demo/             terminal page and the WebAssembly build
 ```
 
-## Wymagania
-- Kompilator C/C++ (np. `g++`)
-- CMake 3.10+
-- (opcjonalnie) Make
+### How the demo works
+The program waits for keyboard input, but a web page cannot block. After every line the program restarts and receives the whole input history, so the C++ code needs no browser-specific changes.
 
-## Build i uruchomienie (CMake)
-```bash
-mkdir build
-cd build
-cmake ..
-cmake --build .
-./ProjektCpp2025
-```
-
-## Build i uruchomienie (g++)
-```bash
-g++ -std=c++17 -O2 ../main.cpp ../funkcje.cpp -o app
-./app
-```
-
-## Co można rozwinąć (roadmap)
-- [ ] testy jednostkowe (np. GoogleTest)
-- [ ] walidacja danych wejściowych
-- [ ] CI (GitHub Actions)
-- [ ] rozszerzona dokumentacja funkcji i przykładów użycia
-
-## Autor
+## Autor / Author
 Ksawery Bloch
